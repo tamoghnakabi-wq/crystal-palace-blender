@@ -6,7 +6,17 @@ A one-minute reconstruction of London's Crystal Palace, from the garden terraces
 
 **60 seconds · 3840 × 2160 · 24 fps · 8 shots · 677 visitor performances**
 
-This is the production source and a runnable architectural study. The finished film used external scans, textures, character assets, motion models and recordings. The packed film project, model weights and raw assets are separate from this repository. The two examples below work without them.
+## Open the full film scene
+
+**[Download Crystal-Palace-MotionBricks.blend (574 MiB)](https://github.com/tamoghnakabi-wq/crystal-palace-blender/releases/download/v1.0.0/Crystal-Palace-MotionBricks.blend)** · [Release notes and SHA-256](https://github.com/tamoghnakabi-wq/crystal-palace-blender/releases/tag/v1.0.0)
+
+Open it in **Blender 5.2 LTS**. The release contains the editable production set, camera animation, rigged visitors and all 82 packed images. No add-ons, script permissions or model downloads are needed. The film's final colour pass, temporal filtering and sound mix are separate.
+
+- **Explore** — The file opens at frame 899. Switch to frame 1 to start at the terraces. Use Numpad 0 to toggle the camera and use Solid shading for faster navigation.
+- **Edit** — Expand a visitor's parent armature in the Outliner and unhide it to inspect the baked animation.
+- **Export** — Select a mesh such as `Entrance` in Object Mode, choose **File → Export → Wavefront (.obj)** and enable **Selection Only** for that object. Complex Cycles shaders may need to be recreated in other applications.
+
+The Git checkout and source ZIP contain the code, data and two examples below. The full scene is a separate release download. For a lighter scene without the visitors, try the study below.
 
 ## Try the architecture in Blender
 
