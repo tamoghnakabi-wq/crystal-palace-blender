@@ -1,10 +1,12 @@
 # Assets and credits
 
-The [inventory](asset-inventory.tsv) records relative paths under `production/`, file sizes and SHA-256 digests of external inputs from the working set. It includes some alternate materials and skies used during look development. It is a reference for matching assets, not a download script. The [packed Blender release](https://github.com/tamoghnakabi-wq/crystal-palace-blender/releases/tag/v1.0.0) can be opened directly. These external inputs are needed to rebuild the production from source.
+The [inventory](asset-inventory.tsv) records relative paths under `production/`, file sizes and SHA-256 digests of external inputs from the working set. It includes some alternate materials and skies used during look development. It is a reference for matching assets, not a download script. The [packed Blender release](https://github.com/tamoghnakabi-wq/crystal-palace-blender/releases/tag/v1.1.0) can be opened directly. These external inputs are needed to rebuild the production from source.
 
 ## Architecture and landscape
 
-[Poly Haven](https://polyhaven.com/) supplied HDR skies, scanned materials, plants, objects and sculpture. See its [asset terms](https://polyhaven.com/license). Most inventory paths retain the original asset slug. For example, [the bronze horse source](https://polyhaven.com/a/horse_statue_01) goes under `production/horse_statue_01/` with its glTF resources alongside it. The first sky uses [Qwantani Sunset (Pure Sky)](https://polyhaven.com/a/qwantani_sunset_puresky). The later sky rig uses [Kloppenheim 06](https://polyhaven.com/a/kloppenheim_06) at 4K and 8K.
+[Poly Haven](https://polyhaven.com/) supplied HDR skies, scanned materials, plants, objects and sculpture. See its [asset terms](https://polyhaven.com/license). Most inventory paths retain the original asset slug. For example, [the bronze horse source](https://polyhaven.com/a/horse_statue_01) goes under `production/horse_statue_01/` with its glTF resources alongside it. The [set dressing script](../production/decor.py) imports four Poly Haven sculptures and places linked copies throughout the scene. The 16 horses, 48 marble busts, 65 Gothic statues and 8 lion heads share four meshes. The source folders are `horse_statue_01`, `marble_bust_01`, `gothic_statue` and `lion_head`.
+
+The first sky uses [Qwantani Sunset (Pure Sky)](https://polyhaven.com/a/qwantani_sunset_puresky). The later sky rig uses [Kloppenheim 06](https://polyhaven.com/a/kloppenheim_06) at 4K and 8K.
 
 The historical reference included [Historic England's photographic archive](https://historicengland.org.uk/images-books/photos/item/DP004606). The stills in this repository come from the Blender film. The production used Georgia Bold for lettering on macOS. No font files are included.
 

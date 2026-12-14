@@ -53,9 +53,9 @@ run_blender negative.py -- master
 run_blender inspectsource.py
 ```
 
-If you already have the [release file](https://github.com/tamoghnakabi-wq/crystal-palace-blender/releases/tag/v1.0.0), you can skip the build and place it at `outputs/Crystal-Palace-MotionBricks.blend` from the repository root to run the inspection.
+If you already have the [release file](https://github.com/tamoghnakabi-wq/crystal-palace-blender/releases/tag/v1.1.0), you can skip the build and place it at `outputs/Crystal-Palace-MotionBricks.blend` from the repository root to run the inspection.
 
-The first command packs a new film scene in `outputs/`. The second reopens it and checks the cameras, visitor visibility and motion at the cuts.
+The first command packs a new film scene in `outputs/`. The second reopens it and checks the cameras, visitor visibility and motion at the cuts. It also checks that face and garment controls stay close to each visitor’s head and hips at the start, middle and end of each shot.
 
 For a single local frame, use `run_blender negative.py -- 3 466`. To queue a complete shot, use `.venv/bin/python rolls.py 3`. The queue skips completed JPEGs. Create `hold.txt` in `production/v2/` to stop between frames. Move that file aside to resume. Start with an empty frame directory if you change a camera, asset or lighting setup.
 
