@@ -18,6 +18,42 @@ def mark(ob, begin, end, viewport=True, render=True):
         curve(bag, "hide_viewport", 0, frames, states, True)
 
 
+def fit_hair(ob):
+    """Pin the updo above the collar, including in the upward-looking poses."""
+    me = ob.data
+    group = ob.vertex_groups.get("Chignon")
+    if group is None:
+        return 0
+    # Chignon also drives the bonnet ribbons. Only move the hair itself.
+    bun, locks = set(), set()
+    for face in me.polygons:
+        name = me.materials[face.material_index].name
+        if name.startswith("Wardrobe | hair"):
+            bun.update(face.vertices)
+        elif name.startswith("Wardrobe | locks:"):
+            locks.update(face.vertices)
+    count = 0
+    for i in bun | locks:
+        v = me.vertices[i]
+        x, y, z = v.co
+        if i in bun and any(g.group == group.index and g.weight > 0.5 for g in v.groups):
+            # Lift the base by 36 mm, tapering towards the brim.
+            delta = V((0, 0, 0.026 - 0.22 * (z - 1.617)))
+        elif i in locks and y > 0.057 and z < 1.685:
+            # Tuck braid and ponytail ends inside the bun without moving the hairline.
+            t = min(1.0, (y - 0.057) / 0.042) * min(1.0, (1.685 - z) / 0.045)
+            delta = V((-0.45 * x, -0.62 * (y - 0.057), 0.80 * (1.644 - z))) * t
+        else:
+            continue
+        v.co += delta
+        if me.shape_keys:
+            for key in me.shape_keys.key_blocks:
+                key.data[i].co += delta
+        count += 1
+    me.update()
+    return count
+
+
 def applyperformance(rig, p):
     with np.load(p["path"]) as t:
         loc = t["loc"]
@@ -28,12 +64,9 @@ def applyperformance(rig, p):
     skip = {14, 15, 20, 21}
     if p["prop"] not in ("study", "read", "bag"):
         skip.add(35)
-    if p["female"]:
-        skip |= {32, 33}
-    else:
+    # Both dresses and coats have vertices weighted to Vent.L and Vent.R.
+    if not p["female"]:
         skip |= {30, 31, 34, 36, 38}
-    if p["detail"] == 0:
-        skip |= {7, 8, 9, 37}
     bag = action(rig, "SOMA • " + rig.name)
     nt = 0
     for j, name in enumerate(names):
@@ -43,9 +76,8 @@ def applyperformance(rig, p):
         step = p["step"]
         if j in (7, 8, 9, 37) and p["detail"] > 1:
             step = 1 if p["detail"] == 3 else 2
-        if p["detail"] < 2 and j in (8, 9, 37):
-            step = 4
-        # Align adjacent joints on identical sub-sampling frames.
+        # The facial controls are independent bones. Use the head's sample times
+        # at every distance so the eyes, jaw and lids travel with the face.
         indices = np.r_[np.arange(0, N - 1, step), N - 1]
         time0 = indices.astype("f") + p["a"]
         for key, vals in [("location", loc[indices, j]), ("rotation_quaternion", q[indices, j])]:
@@ -77,6 +109,7 @@ def deploy(s, groups=None, sample=0):
     company = collection("17  •  The evening promenade")
     rig = make_rig(company, people[0]["path"])
     colls = {}
+    fitted = set()
     nkeys = 0
     for i, p in enumerate(people):
         shot = p["shot"]
@@ -94,6 +127,9 @@ def deploy(s, groups=None, sample=0):
             ob = templates[p["costume"] + " • " + str(p["detail"])].copy()
             col.objects.link(ob)
         ob.name = "Visitor %05d • %s" % (k, p["costume"])
+        if p["female"] and ob.data not in fitted:
+            fit_hair(ob)
+            fitted.add(ob.data)
         attach(ob, r)
         r.location = (p["x"], p["y"], p["z"])
         r.rotation_euler.z = p["angle"]

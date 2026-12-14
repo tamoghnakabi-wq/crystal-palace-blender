@@ -54,6 +54,17 @@ for k, (a, z) in cuts.items():
         cur = [o for o in visitors if not o.hide_render]
         assert len(cur) == count and all(o.parent.get("Shot") == k for o in cur)
         assert all(o.visible_get() for o in cur)
+        # In this rig the face and hem controls have absolute transforms.
+        # A skipped channel leaves weighted vertices at the bind position.
+        for visitor in cur:
+            bones = visitor.parent.pose.bones
+            for anchor, controls in (
+                ("Head", ("Jaw", "LeftEye", "RightEye", "Lid")),
+                ("Hips", ("Vent.L", "Vent.R")),
+            ):
+                for name in controls:
+                    distance = (bones[name].head - bones[anchor].head).length
+                    assert distance < 0.15, (visitor.name, f, name, distance)
         assert fan.hide_render == (k != 6)
         motion.append(np.array(cur[0].parent.pose.bones["LeftHand"].matrix))
         lenses.append(tuple(round(c, 3) for c in s.camera.location))
